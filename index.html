@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SLR Dashboard: IT-Governed Citizen Development & GSS Innovation</title>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Chart.js via CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        slate: {
+                            850: '#152033',
+                            950: '#0a0f1c',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+    <!-- Top Navigation / Executive Header -->
+    <header class="bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-30 shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+            <div class="flex items-start md:items-center gap-3">
+                <div class="bg-indigo-600/20 border border-indigo-500/40 p-2.5 rounded-xl text-indigo-400 shrink-0 mt-0.5 md:mt-0">
+                    <!-- Academic/Analytics SVG Icon -->
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                    </svg>
+                </div>
+                <div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-emerald-400 bg-emerald-950/80 border border-emerald-700/50 px-2.5 py-0.5 rounded-full">Systematic Literature Review</span>
+                        <span class="text-xs text-slate-400 font-medium">Business Informatics &bull; GSS</span>
+                    </div>
+                    <h1 class="text-lg sm:text-xl font-bold tracking-tight text-white mt-1">
+                        IT-Governed Citizen Development, Bottom-Up Digital Co-Creation, and Shared Service Innovation in Global Shared Services (GSS)
+                    </h1>
+                </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+                <a href="#literature-matrix" class="text-xs sm:text-sm font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 px-3.5 py-2 rounded-lg border border-slate-700 transition">
+                    Literature Matrix
+                </a>
+                <a href="#synthesis-gaps" class="text-xs sm:text-sm font-medium bg-indigo-600 hover:bg-indigo-500 text-white px-3.5 py-2 rounded-lg shadow-sm transition">
+                    Gaps &amp; Synthesis
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+
+        <!-- Section 1: Research Question & PRISMA KPI Cards -->
+        <section aria-labelledby="overview-heading" class="space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                    <h2 id="overview-heading" class="text-lg font-bold text-slate-900">Research Scope &amp; PRISMA Screening Overview</h2>
+                    <p class="text-sm text-slate-500">Verified screening metrics from Scopus, Zotero deduplication, and NotebookLM full-text analysis.</p>
+                </div>
+                <div class="inline-flex items-center gap-2 bg-white px-3 py-1.5 rounded-lg border border-slate-200 shadow-xs text-xs text-slate-600">
+                    <span class="font-semibold text-slate-800">Query String:</span>
+                    <code class="bg-slate-100 text-indigo-700 px-2 py-0.5 rounded font-mono">Scopus (Citizen development shared business services</code>
+                </div>
+            </div>
+
+            <!-- Primary Research Question Hero Banner -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-1.5 h-full bg-gradient-to-b from-indigo-600 to-emerald-500"></div>
+                <div class="flex items-start gap-4">
+                    <div class="hidden sm:flex items-center justify-center w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 font-bold text-sm shrink-0 border border-indigo-100">
+                        RQ
+                    </div>
+                    <div class="space-y-1.5">
+                        <div class="flex items-center gap-2">
+                            <span class="sm:hidden inline-block px-2 py-0.5 text-xs font-bold bg-indigo-50 text-indigo-700 rounded">RQ</span>
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-600">Core Research Question</h3>
+                        </div>
+                        <p class="text-base sm:text-lg font-medium text-slate-800 leading-relaxed">
+                            Is IT-governed citizen development (empowering non-IT employees and end-users to build applications and digital workflows using low-code/no-code and collaborative platforms) more effective at accelerating process automation, reducing operational costs, and fostering bottom-up innovation in Global Shared Services than traditional centralized IT development or off-the-shelf software alone?
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Top KPI Cards Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <!-- KPI 1: Initial Records -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:shadow-md transition">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Initial Records Retrieved</span>
+                        <span class="p-2 rounded-lg bg-slate-100 text-slate-600">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"></path></svg>
+                        </span>
+                    </div>
+                    <div class="mt-3 flex items-baseline gap-2">
+                        <span class="text-3xl font-extrabold text-slate-900">44</span>
+                        <span class="text-xs font-medium text-slate-500">records</span>
+                    </div>
+                    <p class="mt-2 text-xs text-slate-500">Database searched: <span class="font-semibold text-slate-700">Scopus</span></p>
+                </div>
+
+                <!-- KPI 2: Unique Records -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:shadow-md transition">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Unique Records</span>
+                        <span class="p-2 rounded-lg bg-indigo-50 text-indigo-600">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"></path></svg>
+                        </span>
+                    </div>
+                    <div class="mt-3 flex items-baseline gap-2">
+                        <span class="text-3xl font-extrabold text-indigo-600">41</span>
+                        <span class="text-xs font-medium text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full">93.2% retained</span>
+                    </div>
+                    <p class="mt-2 text-xs text-slate-500">After <span class="font-semibold text-slate-700">Zotero</span> deduplication (-3 duplicates)</p>
+                </div>
+
+                <!-- KPI 3: Full-Text Analyzed -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:shadow-md transition">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Full-Text PDFs Analyzed</span>
+                        <span class="p-2 rounded-lg bg-emerald-50 text-emerald-600">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                        </span>
+                    </div>
+                    <div class="mt-3 flex items-baseline gap-2">
+                        <span class="text-3xl font-extrabold text-emerald-600">8</span>
+                        <span class="text-xs font-medium text-slate-500">PDFs in NotebookLM</span>
+                    </div>
+                    <p class="mt-2 text-xs text-slate-500">Deep qualitative synthesis &amp; gap extraction</p>
+                </div>
+
+                <!-- KPI 4: Structured Matrix Core Studies -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:shadow-md transition">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Extracted Core Matrix</span>
+                        <span class="p-2 rounded-lg bg-amber-50 text-amber-600">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+                        </span>
+                    </div>
+                    <div class="mt-3 flex items-baseline gap-2">
+                        <span class="text-3xl font-extrabold text-slate-900">6</span>
+                        <span class="text-xs font-medium text-slate-500">structured studies</span>
+                    </div>
+                    <p class="mt-2 text-xs text-slate-500">Spanning <span class="font-semibold text-slate-700">2015 &ndash; 2026</span> (.ris &amp; NotebookLM)</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Interactive Visualizations (PRISMA Funnel + Chart.js Charts) -->
+        <section aria-labelledby="visualizations-heading" class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            
+            <!-- (c) PRISMA Screening Funnel Visual -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-1">
+                        <h3 id="visualizations-heading" class="text-base font-bold text-slate-900">PRISMA Screening Funnel</h3>
+                        <span class="text-xs font-medium text-indigo-600 bg-indigo-50 px-2.5 py-0.5 rounded-full">Protocol Flow</span>
+                    </div>
+                    <p class="text-xs text-slate-500 mb-5">Record attrition from Scopus retrieval to NotebookLM full-text analysis.</p>
+                </div>
+
+                <!-- Custom Funnel Visualization -->
+                <div class="space-y-3 my-auto">
+                    <!-- Stage 1 -->
+                    <div class="relative">
+                        <div class="flex justify-between text-xs font-semibold text-slate-700 mb-1">
+                            <span>1. Identification (Scopus Database)</span>
+                            <span class="font-bold text-slate-900">n = 44</span>
+                        </div>
+                        <div class="w-full bg-slate-100 rounded-xl h-10 p-1 flex items-center justify-center">
+                            <div class="w-full h-full bg-slate-800 rounded-lg flex items-center justify-between px-3 text-white text-xs font-medium shadow-xs">
+                                <span>Initial Records Retrieved</span>
+                                <span class="bg-slate-700 px-2 py-0.5 rounded font-bold">100%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Connector Arrow -->
+                    <div class="flex justify-center text-slate-400">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+                    </div>
+
+                    <!-- Stage 2 -->
+                    <div class="relative">
+                        <div class="flex justify-between text-xs font-semibold text-slate-700 mb-1">
+                            <span>2. Deduplication (Zotero)</span>
+                            <span class="font-bold text-indigo-700">n = 41</span>
+                        </div>
+                        <div class="w-full bg-slate-100 rounded-xl h-10 p-1 flex items-center justify-center">
+                            <div class="w-[93.2%] h-full bg-indigo-600 rounded-lg flex items-center justify-between px-3 text-white text-xs font-medium shadow-xs">
+                                <span>Unique Records</span>
+                                <span class="bg-indigo-500 px-2 py-0.5 rounded font-bold">93.2%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Connector Arrow -->
+                    <div class="flex justify-center text-slate-400">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+                    </div>
+
+                    <!-- Stage 3 -->
+                    <div class="relative">
+                        <div class="flex justify-between text-xs font-semibold text-slate-700 mb-1">
+                            <span>3. Full-Text Eligibility (NotebookLM)</span>
+                            <span class="font-bold text-emerald-700">n = 8</span>
+                        </div>
+                        <div class="w-full bg-slate-100 rounded-xl h-10 p-1 flex items-center justify-center">
+                            <div class="w-[38%] min-w-[175px] h-full bg-emerald-600 rounded-lg flex items-center justify-between px-3 text-white text-xs font-medium shadow-xs">
+                                <span>Full-Text PDFs</span>
+                                <span class="bg-emerald-500 px-2 py-0.5 rounded font-bold">18.2%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-5 pt-3 border-t border-slate-100 text-xs text-slate-500 flex items-center justify-between">
+                    <span>Excluded at title/abstract screening:</span>
+                    <span class="font-semibold text-slate-700">33 records</span>
+                </div>
+            </div>
+
+            <!-- (a) Publications by Year (Bar Chart) -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col">
+                <div class="flex items-center justify-between mb-1">
+                    <h3 class="text-base font-bold text-slate-900">Publications by Year</h3>
+                    <span class="text-xs font-medium text-slate-600 bg-slate-100 px-2.5 py-0.5 rounded-full">n = 6 Matrix Studies</span>
+                </div>
+                <p class="text-xs text-slate-500 mb-4">Temporal distribution of extracted primary studies (2015&ndash;2026).</p>
+                <div class="relative flex-1 min-h-[230px] w-full">
+                    <canvas id="yearChart"></canvas>
+                </div>
+            </div>
+
+            <!-- (b) Study Methodology / Sample Distribution (Doughnut Chart) -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col">
+                <div class="flex items-center justify-between mb-1">
+                    <h3 class="text-base font-bold text-slate-900">Methodology &amp; Context</h3>
+                    <div class="inline-flex rounded-lg bg-slate-100 p-0.5 text-xs">
+                        <button id="btn-method" type="button" class="px-2 py-1 rounded-md font-semibold bg-white text-indigo-600 shadow-xs transition">Method</button>
+                        <button id="btn-context" type="button" class="px-2 py-1 rounded-md font-medium text-slate-600 hover:text-slate-900 transition">Context</button>
+                    </div>
+                </div>
+                <p id="doughnut-subtitle" class="text-xs text-slate-500 mb-4">Breakdown of research methodologies across extracted studies.</p>
+                <div class="relative flex-1 min-h-[230px] w-full">
+                    <canvas id="distributionChart"></canvas>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Section 3: Searchable & Filterable Literature Matrix Table -->
+        <section id="literature-matrix" aria-labelledby="matrix-heading" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="p-6 border-b border-slate-200 space-y-4">
+                <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                    <div>
+                        <h2 id="matrix-heading" class="text-lg font-bold text-slate-900">Structured Literature Matrix</h2>
+                        <p class="text-xs sm:text-sm text-slate-500">Extracted from <code class="text-xs bg-slate-100 px-1.5 py-0.5 rounded text-slate-700">.ris</code> &amp; NotebookLM. Click any paper row or DOI badge to open the source publication in a new tab.</p>
+                    </div>
+                    <div class="flex items-center gap-2 text-xs text-slate-600 bg-slate-50 px-3 py-2 rounded-xl border border-slate-200">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                        <span>Showing <strong id="visible-count" class="text-slate-900">6</strong> of <strong>6</strong> verified studies</span>
+                    </div>
+                </div>
+
+                <!-- Search & Filter Controls -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                    <!-- Text Search -->
+                    <div class="sm:col-span-2 relative">
+                        <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                        </div>
+                        <input type="text" id="search-input" placeholder="Search title, authors, organizational context, or key findings..." class="w-full pl-10 pr-4 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition">
+                    </div>
+
+                    <!-- Year Filter -->
+                    <div>
+                        <select id="year-filter" aria-label="Filter by Year" class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition text-slate-700">
+                            <option value="ALL">All Years (2015 &ndash; 2026)</option>
+                            <option value="2015">2015 (2 studies)</option>
+                            <option value="2020">2020 (2 studies)</option>
+                            <option value="2021">2021 (1 study)</option>
+                            <option value="2026">2026 (1 study)</option>
+                        </select>
+                    </div>
+
+                    <!-- Methodology / Domain Filter -->
+                    <div>
+                        <select id="method-filter" aria-label="Filter by Methodology" class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition text-slate-700">
+                            <option value="ALL">All Methodologies</option>
+                            <option value="Case Study">Qualitative Case Study</option>
+                            <option value="Design Science">Design Science / Cloud Workflow</option>
+                            <option value="Conceptual">Conceptual / Theoretical Review</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Responsive Table Container -->
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-slate-50/90 border-b border-slate-200 text-xs font-bold uppercase tracking-wider text-slate-600">
+                            <th class="py-3.5 px-4 sm:px-6 w-1/4">Title &amp; Authors</th>
+                            <th class="py-3.5 px-3 w-20">Year</th>
+                            <th class="py-3.5 px-4 w-1/5">Sample / Organizational Context</th>
+                            <th class="py-3.5 px-4 w-1/5">Method / Intervention</th>
+                            <th class="py-3.5 px-4 w-1/4">Key Finding</th>
+                            <th class="py-3.5 px-4 sm:px-6 text-right">Source</th>
+                        </tr>
+                    </thead>
+                    <tbody id="matrix-tbody" class="divide-y divide-slate-200 text-sm">
+                        <!-- Rows populated dynamically via JS from verified dataset -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Empty Search State -->
+            <div id="empty-state" class="hidden py-12 px-6 text-center">
+                <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-slate-100 text-slate-400 mb-3">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                </div>
+                <h3 class="text-sm font-bold text-slate-900">No matching papers found</h3>
+                <p class="text-xs text-slate-500 mt-1">Try adjusting your search terms or clearing the year/methodology filters.</p>
+                <button id="reset-filters-btn" type="button" class="mt-4 px-4 py-2 text-xs font-semibold bg-indigo-600 text-white rounded-lg hover:bg-indigo-500 transition">
+                    Reset Filters
+                </button>
+            </div>
+        </section>
+
+        <!-- Section 4: Synthesis & Research Gaps -->
+        <section id="synthesis-gaps" aria-labelledby="synthesis-heading" class="space-y-6">
+            <div>
+                <h2 id="synthesis-heading" class="text-lg font-bold text-slate-900">Synthesis &amp; Identified Research Gaps</h2>
+                <p class="text-xs sm:text-sm text-slate-500">Cross-study synthesis and empirical gaps mapped to Global Shared Services (GSS) environments.</p>
+            </div>
+
+            <!-- Polished Synthesis Paragraph Card -->
+            <div class="bg-gradient-to-br from-slate-900 via-slate-850 to-indigo-950 text-white rounded-2xl p-6 sm:p-8 shadow-md border border-slate-800">
+                <div class="flex items-center gap-2.5 mb-3">
+                    <span class="p-1.5 rounded-lg bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                    </span>
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-emerald-400">Cross-Literature Synthesis</h3>
+                </div>
+                <p class="text-sm sm:text-base text-slate-100 leading-relaxed font-normal">
+                    Numerous studies indicate that digital platforms and user-driven participation enhance service efficiency and promote collaborative innovation (Capdevila &amp; Zarlenga, 2015; Bonomi et al., 2015). These frameworks generally integrate centralized digital infrastructure with decentralized co-creation tools (Ardito et al., 2020; Mureddu &amp; Di Bernardo, 2021). Nonetheless, the majority of empirical investigations focus on public administration, healthcare, or municipal smart-city contexts, rather than on corporate back-office operations (Cicalese et al., 2026). There is a notable lack of research examining whether IT-governed citizen development can reduce net operational costs and facilitate bottom-up innovation in complex, multi-country Global Shared Services (GSS) environments.
+                </p>
+            </div>
+
+            <!-- 3 Identified Research Gaps Grid -->
+            <div class="space-y-3">
+                <p class="text-xs sm:text-sm text-slate-600">
+                    Based on the explicit limitations and future research agendas articulated by the authors, three fundamental research gaps emerge regarding process automation, co-creation, and bottom-up innovation:
+                </p>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Gap 1 -->
+                    <article class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between hover:border-indigo-300 transition">
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between">
+                                <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-100">
+                                    Research Gap 01
+                                </span>
+                                <span class="text-xs font-medium text-slate-400">Scalability &amp; Longevity</span>
+                            </div>
+                            <h3 class="text-base font-bold text-slate-900 leading-snug">
+                                The Transition Gap: Moving from Experimental Simulations and Departmental Pilots to Institutionalized Decision-Making
+                            </h3>
+                            <div class="space-y-2">
+                                <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500">Source Limitations &amp; Gaps</h4>
+                                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                                    A recurring limitation in the literature is that bottom-up and digital co-creation interventions remain confined to exploratory sandbox stages or temporary pilot projects without transitioning into formal, long-term operations. Filograna et al. (2023) explicitly state that due to duration constraints, regulatory barriers, and financial restrictions, the implementation phase in their project was conducted as a simulation rather than real-world implementation. The authors identify as a primary unresolved issue for future research the missing pathway for moving policies from co-creation and simulation steps to actual execution supported by decision-makers. Similarly, Bonomi et al. (2015) observe that their EMR investigation was restricted to early adoption within specific wards, identifying the need for future longitudinal research and dedicated tracking systems over time to verify whether expected long-term productivity and value co-creation gains are realized.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-slate-100 bg-emerald-50/60 -mx-6 -mb-6 p-5 rounded-b-2xl">
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-emerald-800 mb-1">Corporate / GSS Applicability</h4>
+                            <p class="text-xs text-emerald-950 leading-relaxed">
+                                While unaddressed in these papers, this directly mirrors the enterprise challenge of scaling localized citizen automation beyond isolated departmental trials into production-grade, enterprise-wide IT architectures with sustained executive governance.
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- Gap 2 -->
+                    <article class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between hover:border-indigo-300 transition">
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between">
+                                <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-100">
+                                    Research Gap 02
+                                </span>
+                                <span class="text-xs font-medium text-slate-400">Governance &amp; Friction</span>
+                            </div>
+                            <h3 class="text-base font-bold text-slate-900 leading-snug">
+                                The Structural Constraint Gap: Resource Ceilings and Regulatory Resistance to Grassroots Initiatives
+                            </h3>
+                            <div class="space-y-2">
+                                <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500">Source Limitations &amp; Gaps</h4>
+                                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                                    Capdevila &amp; Zarlenga (2015) emphasize that an inherent limitation of bottom-up innovation is that citizens and grassroots actors lack the capital and legal leverage to operate without institutional intervention when solutions require high-cost physical infrastructures or regulatory modifications. Furthermore, the authors highlight that decentralized bottom-up technology deployments face severe legal and institutional friction, frequently encountering active resistance from incumbent corporate actors who lobby authorities to implement defensive regulations (such as telecom operators challenging open community Wi-Fi networks). Shandryk et al. (2023) note an analogous conceptual contradiction in reflexive governance: the structural friction between open, emergent horizontal learning and the institutional necessity of protecting policy space from entrenched interest groups defending the status quo.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-slate-100 bg-emerald-50/60 -mx-6 -mb-6 p-5 rounded-b-2xl">
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-emerald-800 mb-1">Corporate / GSS Applicability</h4>
+                            <p class="text-xs text-emerald-950 leading-relaxed">
+                                Transposed to enterprise IT, this highlights the tension where bottom-up citizen initiatives hit governance ceilings (e.g., enterprise data privacy, API security, and regulatory compliance), requiring formal IT frameworks to prevent friction with central IT governance.
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- Gap 3 -->
+                    <article class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between hover:border-indigo-300 transition">
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between">
+                                <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-100">
+                                    Research Gap 03
+                                </span>
+                                <span class="text-xs font-medium text-slate-400">End-User Integration</span>
+                            </div>
+                            <h3 class="text-base font-bold text-slate-900 leading-snug">
+                                The Inclusive Engagement Gap: User Exclusion, Overhead, and Asymmetric Stakeholder Dynamics
+                            </h3>
+                            <div class="space-y-2">
+                                <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500">Source Limitations &amp; Gaps</h4>
+                                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                                    The papers explicitly document that digital automation and bottom-up engagement frameworks frequently fail to involve or integrate the actual end-users. In Bonomi et al. (2015), medical practitioners explicitly reported that a major deficiency of the automated EMR process was that &ldquo;it does not involve the final user [the patient], or not enough,&rdquo; while simultaneously imposing software and administrative friction that reduced direct patient interaction time. The authors specifically identify the omission of user/patient perspectives as a key study limitation, urging future research to investigate end-user feedback directly. In municipal contexts, Kostko et al. (2024) identify that civic platforms suffer from severe horizontal communication deficiencies, where municipal authorities treat interaction formalistically (&ldquo;for a checkmark&rdquo;) and exclude citizens from early-stage design, driving public disengagement despite high nominal interest. Filograna et al. (2023) similarly observed that initial digital automation plans (such as dedicated warning apps) had to be abandoned because they threatened to exclude vulnerable segments of the population due to the digital divide.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-slate-100 bg-emerald-50/60 -mx-6 -mb-6 p-5 rounded-b-2xl">
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-emerald-800 mb-1">Corporate / GSS Applicability</h4>
+                            <p class="text-xs text-emerald-950 leading-relaxed">
+                                In enterprise automation, this underscores the risk where automation tools designed to streamline operations introduce administrative overhead or isolate front-line process workers from central digital workflows.
+                            </p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Collapsible APA 7th Bibliography -->
+        <section aria-labelledby="bibliography-heading" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <button id="bib-toggle" type="button" aria-expanded="false" class="w-full px-6 py-4 flex items-center justify-between text-left bg-slate-50 hover:bg-slate-100/80 transition focus:outline-none">
+                <div class="flex items-center gap-3">
+                    <span class="p-2 rounded-lg bg-indigo-50 text-indigo-600">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                    </span>
+                    <div>
+                        <h2 id="bibliography-heading" class="text-base font-bold text-slate-900">APA 7th Bibliography (Zotero / .ris Export)</h2>
+                        <p class="text-xs text-slate-500">Click to expand or collapse formatted references (6 entries)</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3">
+                    <span id="bib-status-label" class="hidden sm:inline-block text-xs font-semibold text-indigo-600">Expand</span>
+                    <svg id="bib-chevron" class="w-5 h-5 text-slate-500 transform transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                    </svg>
+                </div>
+            </button>
+
+            <div id="bib-content" class="hidden border-t border-slate-200 p-6 space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-100">
+                    <span class="text-xs text-slate-500">Alphabetical APA 7th Edition Reference List</span>
+                    <button id="copy-bib-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg transition self-start sm:self-auto">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                        <span id="copy-bib-text">Copy All Citations</span>
+                    </button>
+                </div>
+
+                <ul id="apa-list" class="space-y-3 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                    <li class="pl-8 -indent-8">
+                        Ardito, C., Caivano, D., Colizzi, L., &amp; Verardi, L. (2020). BPMN extensions and semantic annotation in public administration service design. In R. Bernhaupt, C. Ardito, &amp; S. Sauer (Eds.), <em>Lecture Notes in Computer Science</em> (Vol. 12481, pp. 118&ndash;129). Springer. <a href="https://doi.org/10.1007/978-3-030-64266-2_7" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline break-all">https://doi.org/10.1007/978-3-030-64266-2_7</a>
+                    </li>
+                    <li class="pl-8 -indent-8">
+                        Bonomi, S., Zardini, A., Rossignoli, C., &amp; Renata Dameri, P. (2015). E-health and value co-creation: The case of electronic medical record in an Italian academic integrated hospital. In M. Drăgoicea &amp; H. Nóvoa (Eds.), <em>Lecture Notes in Business Information Processing</em> (Vol. 201, pp. 166&ndash;175). Springer. <a href="https://doi.org/10.1007/978-3-319-14980-6_13" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline break-all">https://doi.org/10.1007/978-3-319-14980-6_13</a>
+                    </li>
+                    <li class="pl-8 -indent-8">
+                        Capdevila, I., &amp; Zarlenga, M. I. (2015). Smart city or smart citizens? The Barcelona case. <em>Journal of Strategy and Management</em>, <em>8</em>(3), 266&ndash;282. <a href="https://doi.org/10.1108/JSMA-03-2015-0030" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline break-all">https://doi.org/10.1108/JSMA-03-2015-0030</a>
+                    </li>
+                    <li class="pl-8 -indent-8">
+                        Cicalese, V., Sessa, M. R., de Luca, R., &amp; Malandrino, O. (2026). Social responsibility in smart cities: A review of community involvement in urban technological choices. In A. Visvizi, M. A. A. Mohamed, &amp; M. Grimaldi (Eds.), <em>Springer Proceedings in Complexity</em> (pp. 337&ndash;349). Springer. <a href="https://doi.org/10.1007/978-3-032-09062-1_24" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline break-all">https://doi.org/10.1007/978-3-032-09062-1_24</a>
+                    </li>
+                    <li class="pl-8 -indent-8">
+                        Mureddu, F., &amp; Di Bernardo, R. (2021). DECIDO: EviDEnce and Cloud for more InformeD and effective pOlicies. In S. Virkar et al. (Eds.), <em>CEUR Workshop Proceedings</em> (Vol. 3049, pp. 321&ndash;324). CEUR-WS. <a href="https://ceur-ws.org/Vol-3049/" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline break-all">https://ceur-ws.org/Vol-3049/</a>
+                    </li>
+                    <li class="pl-8 -indent-8">
+                        Neverov, K. (2020). Participatory governability under development: The institution of citizen participation as the basis for the design of the &ldquo;government as a platform&rdquo; in developing countries. In <em>Proceedings of the Ibero-American WWW / Internet Conference 2020</em> (pp. 145&ndash;149). IADIS Press. <a href="https://www.iadisportal.org/icwi-2020-proceedings" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline break-all">https://www.iadisportal.org/icwi-2020-proceedings</a>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-200 bg-white mt-12 py-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+            <span>Systematic Literature Review Dashboard &bull; Verified Scopus, Zotero &amp; NotebookLM Dataset</span>
+            <span>IT-Governed Citizen Development &amp; Global Shared Services (GSS)</span>
+        </div>
+    </footer>
+
+    <!-- Application Logic & Verified Data -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. VERIFIED STRUCTURED PAPER DATA (Strictly from provided dataset)
+            const papersData = [
+                {
+                    title: "Smart city or smart citizens? The Barcelona case",
+                    authors: "Capdevila, I., & Zarlenga, M. I.",
+                    year: 2015,
+                    sampleContext: "Municipal innovation ecosystem in Barcelona (city council representatives, public institution managers, coworking spaces, and innovation specialists)",
+                    contextCategory: "Municipal / Smart City",
+                    method: "Qualitative case study with data triangulation (interviews, 22@ reports, policy documentation); dual-track top-down infrastructure + bottom-up citizen initiatives",
+                    methodCategory: "Case Study",
+                    keyFinding: "Top-down institutional platforms and bottom-up user initiatives are complementary and create a synergistic effect on innovation capacity, though bottom-up actors require institutional resource support and face regulatory friction.",
+                    doi: "https://doi.org/10.1108/JSMA-03-2015-0030"
+                },
+                {
+                    title: "BPMN Extensions and Semantic Annotation in Public Administration Service Design",
+                    authors: "Ardito, C., Caivano, D., Colizzi, L., & Verardi, L.",
+                    year: 2020,
+                    sampleContext: "Public administration service design context (end-users, business managers, domain experts)",
+                    contextCategory: "Public Administration",
+                    method: "Design science / framework modeling using domain ontologies, BPMN extensions, and shareable semantic annotations for UI and Telegram bot creation",
+                    methodCategory: "Design Science",
+                    keyFinding: "Shareable service semantic annotation models allow reuse across organizations, reducing user interface design/implementation time and overall service development lead time.",
+                    doi: "https://doi.org/10.1007/978-3-030-64266-2_7"
+                },
+                {
+                    title: "Social Responsibility in Smart Cities: A Review of Community Involvement in Urban Technological Choices",
+                    authors: "Cicalese, V., Sessa, M. R., de Luca, R., & Malandrino, O.",
+                    year: 2026,
+                    sampleContext: "Multi-city European municipal cases (Barcelona, Amsterdam, Helsinki)",
+                    contextCategory: "Municipal / Smart City",
+                    method: "Conceptual review combined with comparative symbolic case studies of digital participation platforms, co-design, and participatory sensors",
+                    methodCategory: "Conceptual",
+                    keyFinding: "Participatory governance and digital co-design platforms improve policy effectiveness, reduce operational costs, increase technology adoption, and strengthen institutional trust, though digital/cultural accessibility barriers remain.",
+                    doi: "https://doi.org/10.1007/978-3-032-09062-1_24"
+                },
+                {
+                    title: "DECIDO: EviDEnce and Cloud for more InformeD and effective pOlicies",
+                    authors: "Mureddu, F., & Di Bernardo, R.",
+                    year: 2021,
+                    sampleContext: "European public administrations across 4 flagship disaster-risk pilots (floods in Italy; fires in Spain & Finland; power outages in Greece)",
+                    contextCategory: "Public Administration",
+                    method: "Cloud-based workflow orchestration (EOSC infrastructure + ISA2 interoperability vocabularies) enabling citizen/community co-creation and shared big data analytics",
+                    methodCategory: "Design Science",
+                    keyFinding: "Integrated cloud workflows and co-created data enhance institutional legitimacy, stakeholder trust, cross-sector technology transfer, and targeted policy execution.",
+                    doi: "https://ceur-ws.org/Vol-3049/"
+                },
+                {
+                    title: "Participatory governability under development: The institution of citizen participation as the basis for the design of the \"government as a platform\" in developing countries",
+                    authors: "Neverov, K.",
+                    year: 2020,
+                    sampleContext: "Public administration and digital government ecosystems in developing countries",
+                    contextCategory: "Public Administration",
+                    method: "Conceptual and theoretical analysis applying Lean Government principles to \"Government as a Platform\" (GaaP) and collaborative Web 3.0 architectures",
+                    methodCategory: "Conceptual",
+                    keyFinding: "Coordinating external actors (citizens and businesses) through shared software, open data, and collaborative services shifts digital government from top-down delivery to participatory governability.",
+                    doi: "https://www.iadisportal.org/icwi-2020-proceedings"
+                },
+                {
+                    title: "E-health and value co-creation: The case of electronic medical record in an italian academic integrated hospital",
+                    authors: "Bonomi, S., Zardini, A., Rossignoli, C., & Renata Dameri, P.",
+                    year: 2015,
+                    sampleContext: "Italian Academic Integrated Hospital (internal clinical staff and external healthcare service users)",
+                    contextCategory: "Healthcare",
+                    method: "Qualitative single-case study with semi-structured interviews analyzing Electronic Medical Record (EMR) introduction and consolidation",
+                    methodCategory: "Case Study",
+                    keyFinding: "Shared information systems connecting internal and external actors co-create service innovation, improving organizational efficiency, data processing speed, error reduction, and service quality.",
+                    doi: "https://doi.org/10.1007/978-3-319-14980-6_13"
+                }
+            ];
+
+            // 2. CHART.JS VISUALIZATIONS
+            Chart.defaults.font.family = "'Inter', sans-serif";
+            Chart.defaults.color = '#475569';
+
+            // (a) Publications by Year Bar Chart
+            const yearCtx = document.getElementById('yearChart').getContext('2d');
+            new Chart(yearCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['2015', '2020', '2021', '2026'],
+                    datasets: [{
+                        label: 'Number of Studies',
+                        data: [2, 2, 1, 1],
+                        backgroundColor: [
+                            'rgba(79, 70, 229, 0.85)',  // Indigo 600
+                            'rgba(79, 70, 229, 0.85)',  // Indigo 600
+                            'rgba(16, 185, 129, 0.85)', // Emerald 500
+                            'rgba(16, 185, 129, 0.85)'  // Emerald 500
+                        ],
+                        borderColor: [
+                            'rgb(79, 70, 229)',
+                            'rgb(79, 70, 229)',
+                            'rgb(16, 185, 129)',
+                            'rgb(16, 185, 129)'
+                        ],
+                        borderWidth: 1,
+                        borderRadius: 8,
+                        barPercentage: 0.55
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: '#0f172a',
+                            padding: 10,
+                            cornerRadius: 8,
+                            callbacks: {
+                                label: (context) => ` Studies: ${context.parsed.y}`
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                stepSize: 1,
+                                precision: 0
+                            },
+                            grid: {
+                                color: '#f1f5f9'
+                            }
+                        },
+                        x: {
+                            grid: { display: false }
+                        }
+                    }
+                }
+            });
+
+            // (b) Methodology / Sample Context Doughnut Chart
+            const distCtx = document.getElementById('distributionChart').getContext('2d');
+            const chartModes = {
+                method: {
+                    subtitle: "Breakdown of research methodologies across extracted studies.",
+                    labels: [
+                        'Qualitative Case Study (2)',
+                        'Design Science / Cloud Workflow (2)',
+                        'Conceptual / Theoretical Review (2)'
+                    ],
+                    data: [2, 2, 2],
+                    colors: ['#4f46e5', '#10b981', '#0f172a']
+                },
+                context: {
+                    subtitle: "Breakdown of organizational & sector contexts analyzed.",
+                    labels: [
+                        'Public Administration (3)',
+                        'Municipal / Smart City (2)',
+                        'Healthcare (1)'
+                    ],
+                    data: [3, 2, 1],
+                    colors: ['#4f46e5', '#10b981', '#f59e0b']
+                }
+            };
+
+            const distributionChart = new Chart(distCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: chartModes.method.labels,
+                    datasets: [{
+                        data: chartModes.method.data,
+                        backgroundColor: chartModes.method.colors,
+                        borderColor: '#ffffff',
+                        borderWidth: 3,
+                        hoverOffset: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '62%',
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                boxWidth: 12,
+                                padding: 12,
+                                font: { size: 11 }
+                            }
+                        },
+                        tooltip: {
+                            backgroundColor: '#0f172a',
+                            padding: 10,
+                            cornerRadius: 8
+                        }
+                    }
+                }
+            });
+
+            // Toggle between Methodology and Context on Doughnut Chart
+            const btnMethod = document.getElementById('btn-method');
+            const btnContext = document.getElementById('btn-context');
+            const doughnutSubtitle = document.getElementById('doughnut-subtitle');
+
+            function switchDoughnutMode(mode) {
+                const config = chartModes[mode];
+                doughnutSubtitle.textContent = config.subtitle;
+                distributionChart.data.labels = config.labels;
+                distributionChart.data.datasets[0].data = config.data;
+                distributionChart.data.datasets[0].backgroundColor = config.colors;
+                distributionChart.update();
+
+                if (mode === 'method') {
+                    btnMethod.className = 'px-2 py-1 rounded-md font-semibold bg-white text-indigo-600 shadow-xs transition';
+                    btnContext.className = 'px-2 py-1 rounded-md font-medium text-slate-600 hover:text-slate-900 transition';
+                } else {
+                    btnContext.className = 'px-2 py-1 rounded-md font-semibold bg-white text-indigo-600 shadow-xs transition';
+                    btnMethod.className = 'px-2 py-1 rounded-md font-medium text-slate-600 hover:text-slate-900 transition';
+                }
+            }
+
+            btnMethod.addEventListener('click', () => switchDoughnutMode('method'));
+            btnContext.addEventListener('click', () => switchDoughnutMode('context'));
+
+            // 3. INTERACTIVE LITERATURE MATRIX RENDERING & FILTERING
+            const tbody = document.getElementById('matrix-tbody');
+            const searchInput = document.getElementById('search-input');
+            const yearFilter = document.getElementById('year-filter');
+            const methodFilter = document.getElementById('method-filter');
+            const visibleCount = document.getElementById('visible-count');
+            const emptyState = document.getElementById('empty-state');
+            const resetFiltersBtn = document.getElementById('reset-filters-btn');
+
+            function renderTable(filteredPapers) {
+                tbody.innerHTML = '';
+                visibleCount.textContent = filteredPapers.length;
+
+                if (filteredPapers.length === 0) {
+                    emptyState.classList.remove('hidden');
+                    return;
+                } else {
+                    emptyState.classList.add('hidden');
+                }
+
+                filteredPapers.forEach((paper) => {
+                    const tr = document.createElement('tr');
+                    tr.className = 'group hover:bg-indigo-50/40 transition cursor-pointer align-top';
+                    tr.setAttribute('title', 'Click to open publication DOI/URL in a new tab');
+                    
+                    // Clicking anywhere on the row opens the DOI link in a new tab
+                    tr.addEventListener('click', (e) => {
+                        if (e.target.tagName.toLowerCase() !== 'a') {
+                            window.open(paper.doi, '_blank', 'noopener,noreferrer');
+                        }
+                    });
+
+                    tr.innerHTML = `
+                        <td class="py-4 px-4 sm:px-6">
+                            <div class="font-bold text-slate-900 group-hover:text-indigo-700 transition leading-snug">
+                                ${paper.title}
+                            </div>
+                            <div class="text-xs font-medium text-slate-500 mt-1">
+                                ${paper.authors}
+                            </div>
+                        </td>
+                        <td class="py-4 px-3 whitespace-nowrap">
+                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-bold bg-slate-100 text-slate-800 border border-slate-200">
+                                ${paper.year}
+                            </span>
+                        </td>
+                        <td class="py-4 px-4 text-xs text-slate-700 leading-relaxed">
+                            <span class="inline-block mb-1.5 px-2 py-0.5 rounded text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200/70">
+                                ${paper.contextCategory}
+                            </span>
+                            <div>${paper.sampleContext}</div>
+                        </td>
+                        <td class="py-4 px-4 text-xs text-slate-700 leading-relaxed">
+                            <span class="inline-block mb-1.5 px-2 py-0.5 rounded text-[11px] font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200/70">
+                                ${paper.methodCategory}
+                            </span>
+                            <div>${paper.method}</div>
+                        </td>
+                        <td class="py-4 px-4 text-xs text-slate-700 leading-relaxed">
+                            ${paper.keyFinding}
+                        </td>
+                        <td class="py-4 px-4 sm:px-6 text-right whitespace-nowrap">
+                            <a href="${paper.doi}" target="_blank" rel="noopener noreferrer" 
+                               class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-300 text-slate-700 group-hover:bg-indigo-600 group-hover:text-white group-hover:border-indigo-600 shadow-2xs transition">
+                                <span>Open DOI</span>
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                                </svg>
+                            </a>
+                        </td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+            }
+
+            function filterPapers() {
+                const query = searchInput.value.trim().toLowerCase();
+                const selectedYear = yearFilter.value;
+                const selectedMethod = methodFilter.value;
+
+                const filtered = papersData.filter((paper) => {
+                    const matchesYear = selectedYear === 'ALL' || String(paper.year) === selectedYear;
+                    const matchesMethod = selectedMethod === 'ALL' || paper.methodCategory === selectedMethod;
+                    const matchesQuery = !query || 
+                        paper.title.toLowerCase().includes(query) ||
+                        paper.authors.toLowerCase().includes(query) ||
+                        paper.sampleContext.toLowerCase().includes(query) ||
+                        paper.method.toLowerCase().includes(query) ||
+                        paper.keyFinding.toLowerCase().includes(query) ||
+                        String(paper.year).includes(query);
+
+                    return matchesYear && matchesMethod && matchesQuery;
+                });
+
+                renderTable(filtered);
+            }
+
+            searchInput.addEventListener('input', filterPapers);
+            yearFilter.addEventListener('change', filterPapers);
+            methodFilter.addEventListener('change', filterPapers);
+            resetFiltersBtn.addEventListener('click', () => {
+                searchInput.value = '';
+                yearFilter.value = 'ALL';
+                methodFilter.value = 'ALL';
+                filterPapers();
+            });
+
+            // Initial table render
+            renderTable(papersData);
+
+            // 4. COLLAPSIBLE APA 7TH BIBLIOGRAPHY & CLIPBOARD COPY
+            const bibToggle = document.getElementById('bib-toggle');
+            const bibContent = document.getElementById('bib-content');
+            const bibChevron = document.getElementById('bib-chevron');
+            const bibStatusLabel = document.getElementById('bib-status-label');
+            const copyBibBtn = document.getElementById('copy-bib-btn');
+            const copyBibText = document.getElementById('copy-bib-text');
+
+            bibToggle.addEventListener('click', () => {
+                const isExpanded = bibToggle.getAttribute('aria-expanded') === 'true';
+                bibToggle.setAttribute('aria-expanded', String(!isExpanded));
+                bibContent.classList.toggle('hidden');
+                bibChevron.classList.toggle('rotate-180');
+                bibStatusLabel.textContent = isExpanded ? 'Expand' : 'Collapse';
+            });
+
+            copyBibBtn.addEventListener('click', () => {
+                const listItems = Array.from(document.querySelectorAll('#apa-list li'))
+                    .map(li => li.textContent.replace(/\s+/g, ' ').trim())
+                    .join('\n\n');
+
+                const tempTextarea = document.createElement('textarea');
+                tempTextarea.value = listItems;
+                tempTextarea.style.position = 'fixed';
+                tempTextarea.style.opacity = '0';
+                document.body.appendChild(tempTextarea);
+                tempTextarea.select();
+
+                try {
+                    document.execCommand('copy');
+                    copyBibText.textContent = 'Copied to Clipboard!';
+                    setTimeout(() => {
+                        copyBibText.textContent = 'Copy All Citations';
+                    }, 2200);
+                } catch (err) {
+                    copyBibText.textContent = 'Copy Failed';
+                } finally {
+                    document.body.removeChild(tempTextarea);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
